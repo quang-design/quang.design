@@ -1,5 +1,5 @@
 ---
-title: 'The beauty of function'
+title: 'The Beauty of Function'
 description: 'Function could be beautiful. It is just you need to see it in action, aka experience it.'
 date: '2026-11-28'
 published: true
