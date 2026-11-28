@@ -19,7 +19,22 @@ const allowed = new Set([
 	'src/lib/components/markdown/renderer.svelte'
 ]);
 
-describe('title case painters', () => {
+const runtime = [
+	'src/lib/components/primitives/heading.svelte',
+	'src/lib/components/markdown/renderer.svelte',
+	'src/lib/components/markdown/design-renderer.svelte',
+	'src/lib/components/markdown/design-paragraph.svelte',
+	'src/lib/components/layout/index-row.svelte',
+	'src/lib/components/layout/index-tree.svelte',
+	'src/lib/components/layout/reading-pane.svelte',
+	'src/lib/components/layout/shell.svelte',
+	'src/lib/components/shared/empty-state.svelte',
+	'src/routes/engineer/animation-vocabulary/AnimationCard.svelte',
+	'src/lib/server/share-card.ts',
+	'src/lib/seo/copy.ts'
+];
+
+describe('heading sources', () => {
 	it('keeps raw heading tags out of every other svelte file', () => {
 		const offenders = svelteFiles('src').filter((path) => {
 			const normalized = path.split('\\').join('/');
@@ -28,28 +43,11 @@ describe('title case painters', () => {
 		expect(offenders).toEqual([]);
 	});
 
-	it('runs titleCaseHeadings in both markdown renderers', () => {
-		for (const path of [
-			'src/lib/components/markdown/renderer.svelte',
-			'src/lib/components/markdown/design-renderer.svelte'
-		]) {
-			expect(readFileSync(path, 'utf8')).toContain('titleCaseHeadings');
-		}
-	});
-
-	it('paints listed call sites through titleCase', () => {
-		for (const path of [
-			'src/lib/components/primitives/heading.svelte',
-			'src/lib/components/layout/index-row.svelte',
-			'src/lib/components/layout/index-tree.svelte',
-			'src/lib/components/layout/reading-pane.svelte',
-			'src/routes/engineer/animation-vocabulary/AnimationCard.svelte',
-			'src/lib/components/shared/empty-state.svelte',
-			'src/lib/components/layout/shell.svelte',
-			'src/lib/server/share-card.ts',
-			'src/lib/seo/copy.ts'
-		]) {
-			expect(readFileSync(path, 'utf8'), path).toContain('titleCase');
+	it('keeps the title-case library out of runtime files', () => {
+		for (const path of runtime) {
+			const source = readFileSync(path, 'utf8');
+			expect(source, path).not.toContain('$lib/title-case');
+			expect(source, path).not.toContain('@gouch/to-title-case');
 		}
 	});
 });
