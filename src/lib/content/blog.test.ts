@@ -29,7 +29,7 @@ describe('getPost', () => {
 		expect(post.meta.thumbnail).toBe(
 			'/blog/posts/the-beauty-of-function/the-beauty-of-function.svg'
 		);
-		expect(post.md.startsWith(image)).toBe(true);
+		expect(post.md.trimStart().startsWith(image)).toBe(true);
 		expect(existsSync(beautySvg)).toBe(true);
 		expect(existsSync(beautyAvif)).toBe(false);
 		expect(readFileSync(beautySvg, 'utf8')).not.toMatch(/<rect[\s>]/);

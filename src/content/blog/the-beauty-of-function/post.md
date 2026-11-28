@@ -3,10 +3,10 @@ title: 'The beauty of function'
 description: 'Function could be beautiful. It is just you need to see it in action, aka experience it.'
 date: '2026-11-28'
 published: true
-thumbnail: '/blog/posts/the-beauty-of-function/the-beauty-of-function.avif'
+thumbnail: '/blog/posts/the-beauty-of-function/the-beauty-of-function.svg'
 ---
 
-![Beijing Subway Line 12 icon by TONY LU, public domain, via Wikimedia Commons](/blog/posts/the-beauty-of-function/the-beauty-of-function.avif)
+![Beijing Subway Line 12 icon by TONY LU, public domain, via Wikimedia Commons](/blog/posts/the-beauty-of-function/the-beauty-of-function.svg)
 
 Image: Beijing Subway Line 12 icon by TONY LU, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BJS_Line_12_icon.svg)
 
