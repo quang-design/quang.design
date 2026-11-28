@@ -28,7 +28,7 @@ export const sections: AnimationSection[] = [
 		description: 'How elements appear and disappear.',
 		items: [
 			{
-				title: 'Fade in / Fade out',
+				title: 'Fade in / Fade Out',
 				description: 'Element appears or disappears by changing opacity.',
 				animate: (stage) => {
 					const el = solo(stage);
@@ -43,7 +43,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Slide in',
+				title: 'Slide In',
 				description: 'Element enters by sliding in from off-screen (left, right, top, or bottom).',
 				animate: (stage) => {
 					const el = solo(stage);
@@ -57,7 +57,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Scale in',
+				title: 'Scale In',
 				description:
 					'Element grows from smaller to full size as it appears, often paired with a fade.',
 				animate: (stage) => {
@@ -72,7 +72,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Pop in',
+				title: 'Pop In',
 				description: 'Element appears with a slight overshoot, like it bounces into place.',
 				animate: (stage) => {
 					const el = solo(stage);
@@ -243,7 +243,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Fill mode',
+				title: 'Fill Mode',
 				description:
 					"Whether an element keeps its first or last frame's styles before the animation starts or after it ends (e.g. forwards).",
 				animate: (stage) => {
@@ -257,7 +257,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Stepped animation',
+				title: 'Stepped Animation',
 				description: 'An animation that is divided into discrete steps, like a countdown timer.',
 				animate: (stage) => {
 					const el = solo(stage, 24);
@@ -336,7 +336,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: '3D tilt / Flip',
+				title: '3D Tilt / Flip',
 				description: 'Rotate in 3D space (rotateX / rotateY) to add depth.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="perspective:300px;"><div style="width:28px;height:28px;background:${FG};"></div></div>`;
@@ -365,7 +365,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Transform origin',
+				title: 'Transform Origin',
 				description: 'The anchor point a scale or rotation grows or spins from.',
 				animate: (stage) => {
 					const el = solo(stage, 24);
@@ -379,7 +379,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Origin-aware animation',
+				title: 'Origin-Aware Animation',
 				description:
 					'An element animates out of its trigger, like a popover growing from the button that opened it instead of from its own center which is the default in CSS.',
 				animate: (stage) => {
@@ -415,7 +415,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Continuity transition',
+				title: 'Continuity Transition',
 				description:
 					'A change that keeps the user oriented by visually connecting before and after. For example, making the same rectangle bigger and smaller.',
 				animate: (stage) => {
@@ -445,7 +445,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Shared element transition',
+				title: 'Shared Element Transition',
 				description:
 					'An element travels and transforms from one position into another, like a thumbnail expanding into a card.',
 				animate: (stage) => {
@@ -463,7 +463,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Layout animation',
+				title: 'Layout Animation',
 				description:
 					"When an element's size or position changes, it animates to the new spot instead of snapping.",
 				animate: (stage) => {
@@ -493,7 +493,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Direction-aware transition',
+				title: 'Direction-Aware Transition',
 				description:
 					'Content slides one way going forward and the opposite way going back, so navigation has a sense of direction.',
 				animate: (stage) => {
@@ -542,7 +542,7 @@ export const sections: AnimationSection[] = [
 		description: 'Motion tied to scrolling or navigating between views.',
 		items: [
 			{
-				title: 'Scroll reveal',
+				title: 'Scroll Reveal',
 				description: 'Elements fade or slide into place as they enter the viewport.',
 				animate: (stage) => {
 					stage.innerHTML = [0, 1, 2]
@@ -562,7 +562,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Scroll-driven animation',
+				title: 'Scroll-Driven Animation',
 				description: 'An animation whose progress is tied directly to scroll position.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="position:absolute;left:10px;top:43px;width:76px;height:6px;background:${MUT};opacity:0.2;border-radius:3px;"><div style="width:0;height:100%;background:${FG};border-radius:3px;"></div></div>`;
@@ -601,7 +601,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Page transition',
+				title: 'Page Transition',
 				description: 'An animation that plays when navigating from one page or route to another.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="position:absolute;left:20px;top:24px;width:56px;height:48px;background:${FG};opacity:0.2;"></div>`;
@@ -616,7 +616,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'View transition',
+				title: 'View Transition',
 				description: 'The browser morphs between two states or pages, connecting shared elements.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="position:absolute;left:10px;top:60px;width:20px;height:20px;background:${FG};border-radius:2px;"></div>`;
@@ -643,7 +643,7 @@ export const sections: AnimationSection[] = [
 		description: "Responding to the user's actions.",
 		items: [
 			{
-				title: 'Hover effect',
+				title: 'Hover Effect',
 				description: 'Visual change when the cursor moves over an element.',
 				animate: (stage) => {
 					const el = solo(stage, 28);
@@ -658,7 +658,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Press / Tap feedback',
+				title: 'Press / Tap Feedback',
 				description: 'A subtle scale-down when an element is clicked, so it feels physical.',
 				animate: (stage) => {
 					const el = solo(stage, 28);
@@ -672,7 +672,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Hold to confirm',
+				title: 'Hold to Confirm',
 				description: 'A progress effect that fills up while the user holds a button.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="width:60px;height:8px;background:${MUT};opacity:0.2;border-radius:4px;overflow:hidden;"><div style="width:0;height:100%;background:${FG};border-radius:4px;"></div></div>`;
@@ -699,7 +699,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Drag to reorder',
+				title: 'Drag to Reorder',
 				description:
 					'Dragging items in a list to rearrange them, while the others shift to make room.',
 				animate: (stage) => {
@@ -712,7 +712,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Swipe to dismiss',
+				title: 'Swipe to Dismiss',
 				description: 'Dragging an element off-screen to close it, like a drawer or toast.',
 				animate: (stage) => {
 					const el = solo(stage, 24);
@@ -727,7 +727,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Rubber-banding',
+				title: 'Rubber-Banding',
 				description:
 					'Resistance and snap-back when you drag past a boundary (the iOS overscroll feel).',
 				animate: (stage) => {
@@ -792,7 +792,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Ease-out',
+				title: 'Ease-Out',
 				description:
 					'Starts fast, ends slow. The default for most UI and anything responding to the user.',
 				animate: (stage) => {
@@ -808,7 +808,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Ease-in',
+				title: 'Ease-In',
 				description: 'Starts slow, ends fast. Usually avoided; can feel sluggish.',
 				animate: (stage) => {
 					const el = solo(stage, 20);
@@ -823,7 +823,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Ease-in-out',
+				title: 'Ease-in-Out',
 				description: 'Slow, fast, slow. Good for elements already on screen moving from A to B.',
 				animate: (stage) => {
 					const el = solo(stage, 20);
@@ -853,7 +853,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Cubic-bezier',
+				title: 'Cubic-Bezier',
 				description: 'A custom easing curve you define for precise control.',
 				animate: (stage) => {
 					const el = solo(stage, 20);
@@ -868,7 +868,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Asymmetric easing',
+				title: 'Asymmetric Easing',
 				description:
 					'A curve that accelerates and decelerates at different rates. Feels more alive than a symmetric one.',
 				animate: (stage) => {
@@ -955,7 +955,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Perceptual duration',
+				title: 'Perceptual Duration',
 				description:
 					'How long a spring feels finished, even though it keeps micro-settling underneath.',
 				animate: (stage) => {
@@ -995,7 +995,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Interruptible animation',
+				title: 'Interruptible Animation',
 				description:
 					'An animation that can be smoothly redirected mid-flight instead of finishing first.',
 				animate: (stage) => {
@@ -1051,7 +1051,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Alternate (yoyo)',
+				title: 'Alternate (Yoyo)',
 				description:
 					'A loop that plays forward then reverses each iteration, instead of jumping back to the start.',
 				animate: (stage) => {
@@ -1118,7 +1118,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Idle animation',
+				title: 'Idle Animation',
 				description:
 					'Subtle motion that plays while an element is just sitting there, waiting to be interacted with.',
 				animate: (stage) => {
@@ -1161,7 +1161,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Clip-path',
+				title: 'Clip-Path',
 				description:
 					'Clipping an element to a shape, used for reveals, masks, and before/after sliders.',
 				animate: (stage) => {
@@ -1198,7 +1198,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Before / after slider',
+				title: 'Before / After Slider',
 				description: 'A draggable divider that wipes between two overlaid images to compare them.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="position:absolute;left:8px;top:28px;width:80px;height:40px;background:${MUT};opacity:0.3;"></div><div style="position:absolute;left:8px;top:28px;width:80px;height:40px;background:${FG};clip-path:inset(0 50% 0 0);"></div><div style="position:absolute;left:48px;top:26px;width:2px;height:44px;background:${FG};"></div>`;
@@ -1221,7 +1221,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Line drawing',
+				title: 'Line Drawing',
 				description: 'An SVG path that draws itself in, like an invisible pen tracing it.',
 				animate: (stage) => {
 					stage.innerHTML = `<svg viewBox="0 0 80 80" width="80" height="80" fill="none" stroke="${FG}" stroke-width="2.5" stroke-linecap="round"><path d="M10 60 Q 25 10, 40 40 T 70 20"/></svg>`;
@@ -1235,7 +1235,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Text morph',
+				title: 'Text Morph',
 				description:
 					'Text that animates character by character when it changes, drawing attention to the new value.',
 				animate: (stage) => {
@@ -1283,7 +1283,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Number ticker',
+				title: 'Number Ticker',
 				description: 'Digits rolling or counting up to a value.',
 				animate: (stage) => {
 					stage.innerHTML = `<span style="font-size:28px;font-weight:bold;color:${FG};font-variant-numeric:tabular-nums;">0</span>`;
@@ -1303,7 +1303,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Tabular numbers',
+				title: 'Tabular Numbers',
 				description:
 					"Fixed-width digits so numbers don't shift around as they change. Essential for tickers, timers, and counters.",
 				animate: (stage) => {
@@ -1354,7 +1354,7 @@ export const sections: AnimationSection[] = [
 		description: 'What keeps motion smooth instead of stuttering.',
 		items: [
 			{
-				title: 'Frame rate (FPS)',
+				title: 'Frame Rate (FPS)',
 				description:
 					'Frames drawn per second. 60fps is the baseline for smooth motion; 120fps on newer displays.',
 				animate: (stage) => {
@@ -1385,7 +1385,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Dropped frame',
+				title: 'Dropped Frame',
 				description:
 					'A frame the browser missed its deadline to draw, causing a tiny hitch in motion.',
 				animate: (stage) => {
@@ -1423,7 +1423,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'will-change',
+				title: 'Will-Change',
 				description:
 					'A CSS hint that an element is about to animate, so the browser can promote it to its own layer ahead of time.',
 				animate: (stage) => {
@@ -1441,7 +1441,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Layout thrashing',
+				title: 'Layout Thrashing',
 				description:
 					'Animating properties like width, height, top, or left that force the browser to recalculate layout every frame, causing jank.',
 				animate: (stage) => {
@@ -1463,7 +1463,7 @@ export const sections: AnimationSection[] = [
 		description: 'Concepts that guide when and how to animate.',
 		items: [
 			{
-				title: 'Purposeful animation',
+				title: 'Purposeful Animation',
 				description:
 					'Motion should serve a function — orient, give feedback, show relationships — not just decorate.',
 				animate: (stage) => {
@@ -1509,7 +1509,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Follow-through',
+				title: 'Follow-Through',
 				description:
 					'Parts of an element keep moving and settle slightly after the main motion stops, adding weight.',
 				animate: (stage) => {
@@ -1531,7 +1531,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Squash & stretch',
+				title: 'Squash & Stretch',
 				description: 'Deforming an element as it moves to convey weight, speed, and flexibility.',
 				animate: (stage) => {
 					const el = solo(stage, 22, 'border-radius:50%;');
@@ -1565,7 +1565,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Perceived performance',
+				title: 'Perceived Performance',
 				description: "The right animation makes an interface feel faster, even when it isn't.",
 				animate: (stage) => {
 					stage.innerHTML = `<div style="position:absolute;left:20px;top:28px;width:56px;height:10px;background:${MUT};opacity:0.2;"></div><div style="position:absolute;left:20px;top:42px;width:40px;height:10px;background:${MUT};opacity:0.2;"></div><div style="position:absolute;left:20px;top:28px;width:56px;height:10px;background:${FG};transform:scaleX(0);transform-origin:left;"></div><div style="position:absolute;left:20px;top:42px;width:40px;height:10px;background:${FG};transform:scaleX(0);transform-origin:left;"></div>`;
@@ -1578,7 +1578,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Frequency of use',
+				title: 'Frequency of Use',
 				description:
 					'The more often a user sees an animation, the shorter and subtler it should be.',
 				animate: (stage) => {
@@ -1591,7 +1591,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Spatial consistency',
+				title: 'Spatial Consistency',
 				description:
 					'Animating so an element keeps its identity and position across states, so users never lose track of where things went.',
 				animate: (stage) => {
@@ -1608,7 +1608,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Hardware acceleration',
+				title: 'Hardware Acceleration',
 				description: 'Animating transform and opacity lets the GPU keep motion smooth.',
 				animate: (stage) => {
 					stage.innerHTML = `<div style="position:absolute;left:14px;top:26px;width:18px;height:18px;background:${MUT};opacity:0.35;"></div><div style="position:absolute;left:14px;top:52px;width:18px;height:18px;background:${FG};"></div>`;
@@ -1633,7 +1633,7 @@ export const sections: AnimationSection[] = [
 				}
 			},
 			{
-				title: 'Reduced motion',
+				title: 'Reduced Motion',
 				description:
 					"Respecting the user's prefers-reduced-motion setting by toning down or removing motion.",
 				animate: (stage) => {

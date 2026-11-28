@@ -1,5 +1,5 @@
 ---
-title: 'Metanoia© - Design a Plus-Size Clothing Brand Identity that Supports Good Change'
+title: 'Metanoia© - Design a Plus-Size Clothing Brand Identity That Supports Good Change'
 description: 'Brand identity for Metanoia©, a plus-size clothing brand built on the philosophy of transformation and self-acceptance.'
 date: '2021-10-15'
 published: true

@@ -1,5 +1,5 @@
 ---
-title: 'Why SvelteKit security headers failed on Vercel (and the 2-file fix that works)'
+title: 'Why SvelteKit Security Headers Failed on Vercel (and the 2-File Fix That Works)'
 description: 'I went from D to A+ on securityheaders.com in three attempts. On Vercel, hooks.server.ts is not enough. Two files fix it.'
 date: '2025-10-12'
 published: true
@@ -11,7 +11,7 @@ thumbnail: '/blog/posts/security-headers-sveltekit/security-headers-sveltekit.av
 
 I went from D to A+ on securityheaders.com in 3 attempts. Here's what I learned about SvelteKit, Vercel's edge network, and why you need BOTH svelte.config.js AND vercel.json to make security headers actually work.
 
-## TL;DR (the working solution)
+## TL;DR (the Working Solution)
 
 Two files. That's it:
 
@@ -73,13 +73,13 @@ export default config;
 
 Why two files? Keep reading.
 
-## Why this matters
+## Why This Matters
 
 Security headers block 80% of XSS attacks. Most sites get an F on securityheaders.com. I was getting a D until I understood this split. Now I get an A+.
 
 Check your own site: https://securityheaders.com/
 
-## The problem: hooks.server.ts isn't enough on Vercel
+## The Problem: hooks.server.ts Isn't Enough on Vercel
 
 Standard advice: "Just use hooks.server.ts for security headers!"
 
@@ -91,7 +91,7 @@ CSP is the exception—it MUST stay in your app because nonces are generated per
 
 This split confused me for 2 days.
 
-## Attempt #1: hooks.server.ts (this won't work on Vercel)
+## Attempt #1: hooks.server.ts (This Won't Work on Vercel)
 
 I followed the standard SvelteKit security headers guide from [Adding security headers to your SvelteKit application](https://edoverflow.com/2023/sveltekit-security-headers/) and added everything to hooks.server.ts:
 
@@ -122,7 +122,7 @@ Oh boy, that's messed up. I followed the steps!
 
 **Why it failed:** Vercel's edge network sits in front of your SvelteKit app. When you set headers in hooks.server.ts, they're added to the response AFTER it leaves Vercel's edge. Vercel's edge doesn't see them, so static headers never get applied. They're being set too late in the response cycle.
 
-## Attempt #2: vercel.json (half the solution)
+## Attempt #2: vercel.json (Half the Solution)
 
 I moved static headers to vercel.json so Vercel's edge can see them:
 
@@ -159,7 +159,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 **Why it failed:** Can't hardcode nonces in vercel.json—they need to be unique per request. Static CSP = no XSS protection. The manual nonce injection in hooks works, but it's verbose and error-prone.
 
-## Attempt #3: Split the difference (the actual solution)
+## Attempt #3: Split the Difference (the Actual Solution)
 
 The next day, I asked for feedback and a friend who leads the [Svelte Vietnam](https://www.sveltevietnam.dev/) project showed me there's a cleaner approach. SvelteKit has built-in CSP support that handles nonce generation automatically!
 
@@ -209,7 +209,7 @@ This is much cleaner and follows SvelteKit's conventions. The static security he
 
 ![A+ rating - we made it!](/blog/posts/security-headers-sveltekit/final-score.avif)
 
-## What I learned
+## What I Learned
 
 1. **Vercel's edge vs. app-level headers matter.** Static headers must be set at the CDN level (vercel.json), not in your app code.
 

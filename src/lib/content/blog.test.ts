@@ -13,7 +13,7 @@ describe('getAllPosts', () => {
 describe('getPost', () => {
 	it('still loads an unlisted post by slug', () => {
 		const post = getPost('security-headers-sveltekit');
-		expect(post.meta.title).toContain('security headers');
+		expect(post.meta.title).toContain('Security Headers');
 		expect(post.md.length).toBeGreaterThan(0);
 	});
 });

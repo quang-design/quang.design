@@ -1,5 +1,5 @@
 ---
-title: 'This design looks sad...'
+title: 'This Design Looks Sad...'
 description: 'So, I sent my Christmas poster to the Marketing Team for their feedback today.'
 date: '2024-09-12'
 published: true
