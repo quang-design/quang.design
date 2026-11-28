@@ -1,5 +1,5 @@
 ---
-title: 'dev is strange'
+title: 'Dev Is Strange'
 description: 'So I’m doing this Codecademy course, right? React, full-stack, the whole deal.'
 date: '2025-01-14'
 published: true

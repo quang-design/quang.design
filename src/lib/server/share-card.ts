@@ -57,7 +57,7 @@ export function shareCard(pathname: string): ShareCard | null {
 	if (!path) return null;
 
 	const index = indexes[path];
-	if (index) return { path, ...index };
+	if (index) return { path, heading: index.heading, body: index.body };
 
 	const project = engineerProjects.find((item) => item.href === path && !item.external);
 	if (project) return { path, heading: project.title, body: toolBody[path] ?? project.description };

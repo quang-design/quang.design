@@ -63,6 +63,9 @@ importers:
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
+      '@gouch/to-title-case':
+        specifier: ^3.0.2
+        version: 3.0.2
       '@lucide/svelte':
         specifier: ^1.69.0
         version: 1.69.0(svelte@5.57.3(@typescript-eslint/types@8.72.1))
@@ -375,6 +378,9 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@gouch/to-title-case@3.0.2':
+    resolution: {integrity: sha512-ZXQZgCPhHHcxkEJFxG1YInc4L/ZukkDBG/EpTeYBUTQERmU9rHArjaIJTooDng+LoldnTI30ibrGovFSyuzudw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2751,6 +2757,8 @@ snapshots:
     dependencies:
       '@eslint/core': 0.17.0
       levn: 0.4.1
+
+  '@gouch/to-title-case@3.0.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
