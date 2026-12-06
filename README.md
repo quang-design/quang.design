@@ -62,16 +62,18 @@ src/
 │   ├── server/       # Server-only integrations (LLM providers, prompts)
 │   └── utils/
 └── routes/
-    ├── /             # Home (3-column markdown layout)
+    ├── /             # Home (2-column markdown layout)
     ├── /design       # Design portfolio (markdown posts)
     ├── /engineer     # Engineering projects index
-    │   ├── /telescopic   # AI telescopic text tool
-    │   ├── /microscopic  # AI microscopic text tool
-    │   └── /minesweeper  # Minesweeper game
+    │   ├── /telescopic           # AI telescopic text tool
+    │   ├── /microscopic          # AI microscopic text tool
+    │   ├── /minesweeper          # Minesweeper game
+    │   └── /animation-vocabulary # Interactive animation glossary
     ├── /blog         # Blog posts (markdown)
     ├── /api/
     │   ├── /telescopic   # LLM API endpoint
     │   ├── /microscopic  # LLM API endpoint
+    │   ├── /og           # External link preview proxy
     │   └── /subscribe    # Resend email subscribe
     ├── /llms.txt     # LLM-friendly site index
     └── /sitemap.xml  # Auto-generated sitemap

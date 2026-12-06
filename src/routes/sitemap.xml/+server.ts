@@ -8,24 +8,20 @@ import { designHref } from '$lib/content/slug';
 export const GET: RequestHandler = async () => {
 	const noindex = ['/404'];
 
-	// 1. grab every +page.svelte under src/routes
 	const modules = import.meta.glob('../../**/+page.svelte', { eager: false });
 
-	// 2. turn filenames into clean slugs
 	const staticPages = Object.keys(modules)
-		.map(
-			(file) =>
-				file
-					.replace(/\.{2}/g, '') // remove all occurrences of the relative path prefix
-					.replace(/\/\([^)]+\)/g, '') // remove layout groups
-					.replace(/\/\+page\.svelte$/, '') // drop the +page.svelte suffix
-					.replace(/\/index$/, '') // turn /foo/index → /foo
-					.replace(/\/\/+/g, '/') // collapse multiple slashes
+		.map((file) =>
+			file
+				.replace(/\.{2}/g, '')
+				.replace(/\/\([^)]+\)/g, '')
+				.replace(/\/\+page\.svelte$/, '')
+				.replace(/\/index$/, '')
+				.replace(/\/\/+/g, '/')
 		)
-		.filter((route) => !noindex.includes(route)) // filter out no-indexed routes
-		.filter((route) => !route.includes('[')); // strip dynamic routes
+		.filter((route) => !noindex.includes(route))
+		.filter((route) => !route.includes('['));
 
-	// 3. Get content posts with metadata
 	const contentPosts = [
 		...getAllBlogPosts().map((post) => ({ ...post, url: `/blog/posts/${post.slug}` })),
 		...getAllDesignPosts().flatMap((post) => {
@@ -41,7 +37,6 @@ export const GET: RequestHandler = async () => {
 		};
 	});
 
-	// 4. Combine static pages and content posts
 	const allPages = [
 		...staticPages.map((slug) => ({
 			url: slug || '/',
@@ -51,7 +46,6 @@ export const GET: RequestHandler = async () => {
 		...contentPosts
 	];
 
-	// 5. Generate sitemap XML
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allPages

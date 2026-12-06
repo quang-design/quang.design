@@ -1,9 +1,3 @@
-/**
- * Pre-processes design post markdown so it can be rendered by svelte-exmarkdown.
- *
- * Transforms `<!-- 2col -->` directives: marks the following two images with
- * alt="2col" and keeps them on consecutive lines (same paragraph in remark).
- */
 export function preprocessDesignMd(md: string): string {
 	return md.replace(
 		/<!-- 2col -->\s*\n\s*!\[([^\]]*)\]\(([^)]+)\)\s*\n\s*!\[([^\]]*)\]\(([^)]+)\)/g,
@@ -11,12 +5,6 @@ export function preprocessDesignMd(md: string): string {
 	);
 }
 
-/**
- * Splits design post markdown into structural sections:
- * - introMd: paragraphs before the meta line
- * - metaParts: parsed metadata (Client, Project, Location, Time)
- * - galleryMd: everything after the meta line (images, headings, text)
- */
 export function splitDesignContent(md: string) {
 	const lines = md.split('\n');
 	const metaLineIndex = lines.findIndex(

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
+import { generateStructuredData } from '$lib/utils/seo';
 import { documentTitle, pages, searchDescription } from './copy';
 
 function posts() {
@@ -45,5 +46,15 @@ describe('search copy', () => {
 				expect(description.length).toBeGreaterThanOrEqual(120);
 			}
 		}
+	});
+
+	it('escapes closing script tags in JSON-LD structured data', () => {
+		const jsonLd = generateStructuredData({
+			title: 'Test </script><script>alert(1)</script>',
+			description: 'Safe description',
+			url: 'https://quang.design/test'
+		});
+		expect(jsonLd).not.toContain('</script>');
+		expect(JSON.parse(jsonLd).headline).toBe('Test </script><script>alert(1)</script>');
 	});
 });

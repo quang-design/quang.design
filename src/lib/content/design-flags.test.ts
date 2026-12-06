@@ -1,7 +1,14 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
+import { splitDesignContent } from '$lib/utils/design-content';
 import { creditLink, parseDesignFlags } from './design-flags';
+
+function designSlugs() {
+	return readdirSync('src/content/design', { withFileTypes: true })
+		.filter((entry) => entry.isDirectory())
+		.map((entry) => entry.name);
+}
 
 function flagsFrom(slug: string) {
 	const md = readFileSync(`src/content/design/${slug}/post.md`, 'utf8');
@@ -63,5 +70,33 @@ describe('creditLink', () => {
 
 	it('leaves other paragraphs as plain text', () => {
 		expect(creditLink('Dream Sweets is a gummy bear.', credit)).toBeNull();
+	});
+});
+
+describe('design content contracts', () => {
+	it('validates frontmatter flags and credit links across every design project', () => {
+		const slugs = designSlugs();
+		expect(slugs.length).toBeGreaterThan(0);
+
+		for (const slug of slugs) {
+			const raw = readFileSync(`src/content/design/${slug}/post.md`, 'utf8');
+			const { content, data } = matter(raw);
+			const flags = parseDesignFlags(data as Record<string, unknown>);
+			if (flags.credit) {
+				const { introMd } = splitDesignContent(content);
+				const matched = introMd
+					.split('\n\n')
+					.some((paragraph) => creditLink(paragraph, flags.credit) !== null);
+				expect(matched, `${slug} credit.paragraph must match an intro paragraph`).toBe(true);
+			}
+		}
+	});
+
+	it('keeps design project slugs out of the design page component', () => {
+		const pageSource = readFileSync('src/routes/design/[slug]/+page.svelte', 'utf8');
+		const hardcoded = designSlugs().filter((slug) =>
+			new RegExp(`['"\`]${slug}['"\`]`).test(pageSource)
+		);
+		expect(hardcoded).toEqual([]);
 	});
 });

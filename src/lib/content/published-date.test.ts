@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
 import { getAllPosts } from './design';
 import {
@@ -82,5 +84,25 @@ describe('publishedDateValue', () => {
 			'namka',
 			'xuan-loc-farm'
 		]);
+	});
+
+	it('requires a valid YYYY or YYYY-MM-DD date in every design and blog post', () => {
+		const validDate = /^\d{4}(-\d{2}-\d{2})?$/;
+		for (const section of ['design', 'blog'] as const) {
+			const slugs = readdirSync(`src/content/${section}`, { withFileTypes: true })
+				.filter((entry) => entry.isDirectory())
+				.map((entry) => entry.name);
+			for (const slug of slugs) {
+				const raw = readFileSync(`src/content/${section}/${slug}/post.md`, 'utf8');
+				const { data } = matter(raw);
+				const date = data.date;
+				expect(typeof date, `${section}/${slug} date must be a string`).toBe('string');
+				expect(date, `${section}/${slug} date must be YYYY or YYYY-MM-DD`).toMatch(validDate);
+				expect(
+					Number.isFinite(publishedMillis(date as string)),
+					`${section}/${slug} date must parse`
+				).toBe(true);
+			}
+		}
 	});
 });
