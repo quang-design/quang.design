@@ -9,10 +9,10 @@
 	const TOTAL = SIZE * SIZE;
 	const cells = Array.from({ length: TOTAL }, (_, i) => i);
 
-	let mines = $state<Set<number>>(new Set());
+	const mines = new SvelteSet<number>();
 	let numbers = $state<number[]>(Array(TOTAL).fill(0));
-	let revealed = new SvelteSet<number>();
-	let flagged = new SvelteSet<number>();
+	const revealed = new SvelteSet<number>();
+	const flagged = new SvelteSet<number>();
 	let exploded = $state<number | null>(null);
 	let started = $state(false);
 
@@ -38,16 +38,15 @@
 
 	function placeMines(safeIndex: number) {
 		const forbidden = new Set([safeIndex, ...neighbors(safeIndex)]);
-		const next = new Set<number>();
-		while (next.size < MINE_COUNT) {
+		mines.clear();
+		while (mines.size < MINE_COUNT) {
 			const n = Math.floor(Math.random() * TOTAL);
-			if (!forbidden.has(n) && !next.has(n)) next.add(n);
+			if (!forbidden.has(n)) mines.add(n);
 		}
 		const counts = Array(TOTAL).fill(0);
-		for (const mine of next) {
+		for (const mine of mines) {
 			for (const pos of neighbors(mine)) counts[pos]++;
 		}
-		mines = next;
 		numbers = counts;
 		started = true;
 	}
@@ -81,7 +80,7 @@
 
 	function reset() {
 		if (!over) return;
-		mines = new Set();
+		mines.clear();
 		numbers = Array(TOTAL).fill(0);
 		revealed.clear();
 		flagged.clear();

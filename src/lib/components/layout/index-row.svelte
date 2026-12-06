@@ -116,7 +116,7 @@
 	<a
 		{href}
 		target="_blank"
-		rel="noopener noreferrer"
+		rel="noopener noreferrer external"
 		class={rowClass}
 		onmouseenter={enter}
 		onmouseleave={leave}

@@ -45,6 +45,9 @@
 </script>
 
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import { isExternalHref } from '$lib/config/site';
+
 	let {
 		class: className,
 		variant = 'default',
@@ -56,14 +59,45 @@
 		children,
 		...restProps
 	}: ButtonProps = $props();
+
+	const internalRoute = $derived(Boolean(href && href.startsWith('/') && !href.startsWith('//')));
+	const external = $derived(isExternalHref(href));
 </script>
 
-{#if href}
+{#if href && internalRoute}
+	<a
+		bind:this={ref}
+		data-slot="button"
+		class={cn(buttonVariants({ variant, size }), className)}
+		href={disabled ? undefined : resolve(href as '/')}
+		aria-disabled={disabled}
+		role={disabled ? 'link' : undefined}
+		tabindex={disabled ? -1 : undefined}
+		{...restProps}
+	>
+		{@render children?.()}
+	</a>
+{:else if href && external}
 	<a
 		bind:this={ref}
 		data-slot="button"
 		class={cn(buttonVariants({ variant, size }), className)}
 		href={disabled ? undefined : href}
+		rel="noopener noreferrer external"
+		aria-disabled={disabled}
+		role={disabled ? 'link' : undefined}
+		tabindex={disabled ? -1 : undefined}
+		{...restProps}
+	>
+		{@render children?.()}
+	</a>
+{:else if href}
+	<a
+		bind:this={ref}
+		data-slot="button"
+		class={cn(buttonVariants({ variant, size }), className)}
+		href={disabled ? undefined : href}
+		rel="external"
 		aria-disabled={disabled}
 		role={disabled ? 'link' : undefined}
 		tabindex={disabled ? -1 : undefined}

@@ -49,12 +49,7 @@ export default ts.config(
 					message:
 						'Pass explicit attributes (src, alt, ...) to <img> instead of spreading props; Svelte 5 emits inline onload/onerror handlers on spread <img> elements that violate CSP.'
 				}
-			],
-			// Disable rules introduced in eslint-plugin-svelte v3
-			'svelte/require-each-key': 'off',
-			'svelte/no-navigation-without-resolve': 'off',
-			'svelte/no-useless-mustaches': 'off',
-			'svelte/prefer-svelte-reactivity': 'off'
+			]
 		}
 	},
 	{
