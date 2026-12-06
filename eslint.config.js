@@ -42,6 +42,14 @@ export default ts.config(
 			'svelte/valid-compile': 'error',
 			// Allow @html for structured data (JSON-LD) - used carefully
 			'svelte/no-at-html-tags': 'warn',
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector: 'SvelteElement[name.name="img"] > SvelteStartTag > SvelteSpreadAttribute',
+					message:
+						'Pass explicit attributes (src, alt, ...) to <img> instead of spreading props; Svelte 5 emits inline onload/onerror handlers on spread <img> elements that violate CSP.'
+				}
+			],
 			// Disable rules introduced in eslint-plugin-svelte v3
 			'svelte/require-each-key': 'off',
 			'svelte/no-navigation-without-resolve': 'off',
