@@ -62,17 +62,83 @@ export function absoluteImageLinks(
 	);
 }
 
-/**
- * Higher-level factory: pass the static glob result once and get ready-to-use
- * getAllPosts / getPost / getPostMatter functions back. Each content file only
- * needs the glob import (which must be static for Vite) and this one-liner.
- */
+export function postMarkdownResponse(
+	slug: string,
+	data: Record<string, unknown>,
+	markdown: string
+) {
+	const body = `# ${String(data.title || slug)}
+
+${data.description ? `> ${data.description}` : ''}
+
+${data.date ? `*Published: ${data.date}*` : ''}
+
+${markdown}`;
+
+	return new Response(body, {
+		headers: {
+			'Content-Type': 'text/markdown; charset=utf-8'
+		}
+	});
+}
+
+export function postLlmsResponse({
+	slug,
+	data,
+	markdown,
+	about,
+	postUrl,
+	postMdUrl,
+	instructions
+}: {
+	slug: string;
+	data: Record<string, unknown>;
+	markdown: string;
+	about: string;
+	postUrl: string;
+	postMdUrl: string;
+	instructions?: string;
+}) {
+	const title = String(data.title || slug);
+	const footer = instructions ? `\n## Instructions for LLMs\n${instructions}\n` : '';
+	const body = `# ${title}
+
+## About this content
+${about}
+
+**Title:** ${title}
+**Description:** ${String(data.description || 'No description available')}
+**Published:** ${String(data.date || 'Date not specified')}
+**URL:** ${postUrl}
+
+## Content
+${markdown}
+
+## Available formats
+- Web page: ${postUrl}
+- Raw markdown: ${postMdUrl}
+${footer}`;
+
+	return new Response(body, {
+		headers: {
+			'Content-Type': 'text/plain; charset=utf-8'
+		}
+	});
+}
+
 export function createSection(section: string, urlPrefix: string, modules: Record<string, string>) {
 	const parser = createContentParser(section, urlPrefix);
 	return {
 		getAllPosts: () => parser.getAllPosts(modules),
 		getPost: (slug: string) => parser.getPost(modules, slug),
-		getPostMatter: (slug: string) => parser.getPostMatter(modules, slug)
+		getPostMatter: (slug: string) => parser.getPostMatter(modules, slug),
+		getAgentMarkdown: (slug: string, origin: string) => {
+			const { content, data } = parser.getPostMatter(modules, slug);
+			return {
+				data,
+				markdown: absoluteImageLinks(content, urlPrefix, slug, origin)
+			};
+		}
 	};
 }
 

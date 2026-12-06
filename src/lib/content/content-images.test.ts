@@ -51,16 +51,26 @@ describe('content images', () => {
 	it('resolves every markdown image and thumbnail', () => {
 		const posts = files.filter((file) => file.endsWith(`${path.sep}post.md`));
 		const missing: string[] = [];
+		const sitePrefix = /^\/(blog|design)\/posts\//;
+
 		for (const post of posts) {
 			const text = readFileSync(post, 'utf8');
 			const dir = path.dirname(post);
-			for (const match of text.matchAll(/\]\((\.[^)]+)\)|thumbnail:\s*['"]?(\.[^'"\n]+)/g)) {
+			for (const match of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)|thumbnail:\s*['"]?([^'"\s\n]+)/g)) {
 				const raw = (match[1] ?? match[2]).replace(/['"]$/, '');
-				const rel = path.relative(root, path.resolve(dir, raw));
+				let target: string | null = null;
+				if (raw.startsWith('.')) {
+					target = path.resolve(dir, raw);
+				} else if (sitePrefix.test(raw)) {
+					const section = raw.startsWith('/blog/') ? 'blog' : 'design';
+					const rest = raw.replace(sitePrefix, '');
+					target = path.resolve(contentRoot, section, rest);
+				}
+				if (!target) continue;
 				try {
-					statSync(path.join(root, rel));
+					statSync(target);
 				} catch {
-					missing.push(rel);
+					missing.push(`${path.relative(root, post)} -> ${raw}`);
 				}
 			}
 		}
