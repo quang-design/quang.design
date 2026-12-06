@@ -1,8 +1,6 @@
-import { absoluteImageLinks, createSection, type PostMetadata } from './loader';
+import { createSection, type PostMetadata } from './loader';
 
 export type { PostMetadata };
-
-const DESIGN_POSTS = '/design/posts';
 
 const modules = import.meta.glob('/src/content/design/*/post.md', {
 	query: '?raw',
@@ -10,16 +8,8 @@ const modules = import.meta.glob('/src/content/design/*/post.md', {
 	eager: true
 }) as Record<string, string>;
 
-export const { getAllPosts, getPost, getPostMatter } = createSection(
+export const { getAllPosts, getPost, getPostMatter, getAgentMarkdown } = createSection(
 	'design',
-	DESIGN_POSTS,
+	'/design/posts',
 	modules
 );
-
-export function designAgentMarkdown(slug: string, origin: string) {
-	const { content, data } = getPostMatter(slug);
-	return {
-		data,
-		markdown: absoluteImageLinks(content, DESIGN_POSTS, slug, origin)
-	};
-}

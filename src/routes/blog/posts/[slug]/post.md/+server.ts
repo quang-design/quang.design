@@ -1,33 +1,20 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getPostMatter } from '$lib/content/blog';
+import { getAgentMarkdown } from '$lib/content/blog';
+import { postMarkdownResponse } from '$lib/content/loader';
 
-// Must run at runtime (serverless) and not be prerendered
 export const prerender = false;
 
-export const GET: RequestHandler = async ({ params }) => {
+export const GET: RequestHandler = async ({ params, url }) => {
 	const slug = params.slug;
 
-	let content: string;
+	let markdown: string;
 	let data: Record<string, unknown>;
 	try {
-		({ content, data } = getPostMatter(slug));
+		({ markdown, data } = getAgentMarkdown(slug, url.origin));
 	} catch {
 		throw error(404, 'Post not found');
 	}
 
-	// Create a clean markdown version for LLMs
-	const cleanMarkdown = `# ${String(data.title || slug)}
-
-${data.description ? `> ${data.description}` : ''}
-
-${data.date ? `*Published: ${data.date}*` : ''}
-
-${content}`;
-
-	return new Response(cleanMarkdown, {
-		headers: {
-			'Content-Type': 'text/markdown; charset=utf-8'
-		}
-	});
+	return postMarkdownResponse(slug, data, markdown);
 };
