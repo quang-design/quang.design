@@ -296,14 +296,16 @@ const FEATURES = {
 		await firstCell.click();
 		await page.getByRole('button', { name: /^Row 1 column 1, (empty|\d+ nearby)$/ }).waitFor();
 
-		const cornerCell = page.getByRole('button', { name: 'Row 9 column 9, hidden' });
-		if (await cornerCell.isVisible()) {
-			await cornerCell.focus();
-			await page.keyboard.press('f');
-			await page.getByRole('button', { name: 'Row 9 column 9, flagged' }).waitFor();
-		}
+		const hiddenCell = page.getByRole('button', { name: /, hidden$/ }).first();
+		await hiddenCell.waitFor({ state: 'visible' });
+		const hiddenLabel = await hiddenCell.getAttribute('aria-label');
+		assert(hiddenLabel, 'Expected an accessible label on the remaining hidden cell');
+		await hiddenCell.focus();
+		await page.keyboard.press('f');
+		const flaggedLabel = hiddenLabel.replace(/, hidden$/, ', flagged');
+		await page.getByRole('button', { name: flaggedLabel }).waitFor();
 		await page.screenshot({ path: path.join(outDir, '01-minesweeper-played.png') });
-		steps.push({ action: 'play-minesweeper', firstCellRevealed: true });
+		steps.push({ action: 'play-minesweeper', firstCellRevealed: true, flaggedLabel });
 
 		await page.goto(new URL('/engineer/animation-vocabulary', baseUrl).href, {
 			waitUntil: 'networkidle'
