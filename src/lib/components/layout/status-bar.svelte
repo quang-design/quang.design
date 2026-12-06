@@ -8,7 +8,6 @@
 	import MenuIcon from '@lucide/svelte/icons/menu';
 	import XIcon from '@lucide/svelte/icons/x';
 	import HouseIcon from '@lucide/svelte/icons/house';
-	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { cn } from '$lib/utils';
 	import { StatCell } from '$lib/components/primitives';
@@ -59,7 +58,7 @@
 >
 	<div class="status-brand">
 		<Button
-			href={resolve('/')}
+			href="/"
 			variant="ghost"
 			size="icon-lg"
 			class="hair-r h-full w-[var(--chrome-btn)] rounded-none"

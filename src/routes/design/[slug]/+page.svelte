@@ -69,8 +69,11 @@
 						{@const link = creditLink(paragraph, data.flags.credit)}
 						<p class="m-0 text-base leading-[var(--grid)]">
 							{#if link}
-								{link.before}<a class="underline" href={link.href} target="_blank" rel="noopener"
-									>{link.label}</a
+								{link.before}<a
+									class="underline"
+									href={link.href}
+									target="_blank"
+									rel="noopener external">{link.label}</a
 								>{link.after}
 							{:else}
 								{paragraph}
