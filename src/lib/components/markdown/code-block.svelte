@@ -1,4 +1,17 @@
+<script lang="ts" module>
+	import type { ThemedToken } from 'shiki';
+
+	export function formatTokenStyle(style: ThemedToken['htmlStyle']) {
+		if (!style) return undefined;
+		const value = Object.entries(style)
+			.map(([prop, val]) => `${prop}:${val}`)
+			.join(';');
+		return value || undefined;
+	}
+</script>
+
 <script lang="ts">
+	import type { BundledLanguage } from 'shiki';
 	import { cn } from '$lib/utils';
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
@@ -14,7 +27,9 @@
 		text?: string;
 	} = $props();
 
-	let highlightedCode = $state<string>('');
+	const lineBreak = '\n';
+
+	let highlightedLines = $state<ThemedToken[][]>([]);
 	let codeElement: HTMLElement | undefined = $state();
 
 	const isBlock = $derived(c ? /language-\w+/.test(String(c)) : false);
@@ -32,25 +47,18 @@
 		let cancelled = false;
 		(async () => {
 			try {
-				const { codeToHtml } = await import('shiki');
-				const html = await codeToHtml(codeText, {
-					lang: lang,
+				const { codeToTokens } = await import('shiki');
+				const { tokens } = await codeToTokens(codeText, {
+					lang: lang as BundledLanguage,
 					themes: {
 						light: 'vitesse-light',
 						dark: 'night-owl'
 					},
 					defaultColor: 'light-dark()'
 				});
-				if (cancelled) return;
-				highlightedCode = html.replace(/style="([^"]*)"/gi, (_match, styles) => {
-					const cleaned = styles
-						.replace(/overflow[^;]*;?/gi, '')
-						.replace(/background-color[^;]*;?/gi, '')
-						.trim();
-					return cleaned ? `style="${cleaned}"` : '';
-				});
+				if (!cancelled) highlightedLines = tokens;
 			} catch {
-				if (!cancelled) highlightedCode = '';
+				if (!cancelled) highlightedLines = [];
 			}
 		})();
 		return () => {
@@ -64,12 +72,20 @@
 		{@render children?.()}
 	</code>
 {:else}
-	{#if highlightedCode}
+	{#if highlightedLines.length}
 		<div class="ink-code p-3 [&_code]:block [&_pre]:m-0 [&_pre]:p-0 [&_span]:!filter-none">
-			{@html highlightedCode}
+			<pre class="shiki"><code
+					>{#each highlightedLines as line, i (i)}<span class="line"
+							>{#each line as token, j (j)}<span style={formatTokenStyle(token.htmlStyle)}
+									>{token.content}</span
+								>{/each}</span
+						>{#if i < highlightedLines.length - 1}{lineBreak}{/if}{/each}</code
+				></pre>
 		</div>
 	{/if}
-	<pre {...rest} class="ink-code w-full p-3 text-base" class:hidden={highlightedCode}><code
+	<pre
+		{...rest}
+		class={['ink-code w-full p-3 text-base', highlightedLines.length > 0 && 'hidden']}><code
 			bind:this={codeElement}>{text || ''}{@render children?.()}</code
 		></pre>
 {/if}
