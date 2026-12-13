@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
+import { CONTENT_SECTIONS, contentSlugs } from './content-slugs';
 import { getAllPosts } from './design';
 import {
 	comparePublishedDesc,
@@ -88,11 +89,8 @@ describe('publishedDateValue', () => {
 
 	it('requires a valid YYYY or YYYY-MM-DD date in every design and blog post', () => {
 		const validDate = /^\d{4}(-\d{2}-\d{2})?$/;
-		for (const section of ['design', 'blog'] as const) {
-			const slugs = readdirSync(`src/content/${section}`, { withFileTypes: true })
-				.filter((entry) => entry.isDirectory())
-				.map((entry) => entry.name);
-			for (const slug of slugs) {
+		for (const section of CONTENT_SECTIONS) {
+			for (const slug of contentSlugs(section)) {
 				const raw = readFileSync(`src/content/${section}/${slug}/post.md`, 'utf8');
 				const { data } = matter(raw);
 				const date = data.date;

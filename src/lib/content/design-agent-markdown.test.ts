@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getPost as getBlogPost } from './blog';
+import { contentDir, contentSlugs } from './content-slugs';
 import { getPost } from './design';
 import { GET as blogLlms } from '../../routes/blog/posts/[slug]/llms.txt/+server';
 import { GET as blogMarkdown } from '../../routes/blog/posts/[slug]/post.md/+server';
@@ -10,14 +11,8 @@ import { GET as postMarkdown } from '../../routes/design/[slug]/post.md/+server'
 import { GET as siteLlms } from '../../routes/llms.txt/+server';
 
 const origin = 'https://quang.design';
-const contentRoot = path.resolve('src/content/design');
-const blogContentRoot = path.resolve('src/content/blog');
-
-function slugs(dir = contentRoot) {
-	return readdirSync(dir, { withFileTypes: true })
-		.filter((entry) => entry.isDirectory())
-		.map((entry) => entry.name);
-}
+const contentRoot = contentDir('design');
+const blogContentRoot = contentDir('blog');
 
 function imageDestinations(markdown: string) {
 	return [...markdown.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((match) => match[1]);
@@ -43,7 +38,7 @@ describe('design agent markdown images', () => {
 		const broken: string[] = [];
 		let seen = 0;
 
-		for (const slug of slugs()) {
+		for (const slug of contentSlugs('design')) {
 			const source = imageDestinations(
 				readFileSync(path.join(contentRoot, slug, 'post.md'), 'utf8')
 			);
@@ -126,7 +121,7 @@ describe('blog agent markdown images', () => {
 		const broken: string[] = [];
 		let seen = 0;
 
-		for (const slug of slugs(blogContentRoot)) {
+		for (const slug of contentSlugs('blog')) {
 			const source = imageDestinations(
 				readFileSync(path.join(blogContentRoot, slug, 'post.md'), 'utf8')
 			);
