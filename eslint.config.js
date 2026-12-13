@@ -18,7 +18,6 @@ export default ts.config(
 			}
 		},
 		rules: {
-			// Allow unused vars prefixed with _ (convention for intentionally ignored)
 			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{
@@ -27,7 +26,6 @@ export default ts.config(
 					caughtErrorsIgnorePattern: '^_'
 				}
 			],
-			// Allow any in specific cases
 			'@typescript-eslint/no-explicit-any': 'warn'
 		}
 	},
@@ -40,8 +38,7 @@ export default ts.config(
 		},
 		rules: {
 			'svelte/valid-compile': 'error',
-			// Allow @html for structured data (JSON-LD) - used carefully
-			'svelte/no-at-html-tags': 'warn',
+			'svelte/no-at-html-tags': 'error',
 			'no-restricted-syntax': [
 				'error',
 				{
