@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SITE_ORIGIN, absUrl, isExternalHref } from './site';
+import { SITE_ORIGIN, absUrl, isExternalHref, isInternalRoute } from './site';
 
 describe('absUrl', () => {
 	it('prefixes a site path', () => {
@@ -21,14 +21,30 @@ describe('isExternalHref', () => {
 		expect(isExternalHref(`${SITE_ORIGIN}/design`)).toBe(false);
 	});
 
-	it('treats http(s) off-site links as external', () => {
+	it('treats http(s) and protocol-relative off-site links as external', () => {
 		expect(isExternalHref('https://animations.dev/vocabulary')).toBe(true);
 		expect(isExternalHref('http://quang.urbanup.com/9858947')).toBe(true);
+		expect(isExternalHref('//example.com/path')).toBe(true);
+		expect(isExternalHref('//quang.design/design')).toBe(false);
 	});
 
 	it('ignores empty and non-http schemes', () => {
 		expect(isExternalHref(undefined)).toBe(false);
 		expect(isExternalHref('mailto:hi@quang.design')).toBe(false);
 		expect(isExternalHref('javascript:void(0)')).toBe(false);
+	});
+});
+
+describe('isInternalRoute', () => {
+	it('matches root-relative paths only', () => {
+		expect(isInternalRoute('/')).toBe(true);
+		expect(isInternalRoute('/design/doppio')).toBe(true);
+		expect(isInternalRoute(' /blog ')).toBe(true);
+		expect(isInternalRoute('//example.com')).toBe(false);
+		expect(isInternalRoute('https://quang.design/design')).toBe(false);
+		expect(isInternalRoute('mailto:hi@quang.design')).toBe(false);
+		expect(isInternalRoute('tel:+84123456')).toBe(false);
+		expect(isInternalRoute('#main-content')).toBe(false);
+		expect(isInternalRoute(undefined)).toBe(false);
 	});
 });

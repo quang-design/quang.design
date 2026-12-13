@@ -5,11 +5,17 @@ export function absUrl(path: string) {
 	return `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
+export function isInternalRoute(href: string | undefined | null) {
+	if (!href) return false;
+	const value = href.trim();
+	return value.startsWith('/') && !value.startsWith('//');
+}
+
 export function isExternalHref(href: string | undefined | null) {
 	if (!href) return false;
 	const value = href.trim();
 	if (
-		value.startsWith('/') ||
+		isInternalRoute(value) ||
 		value.startsWith('#') ||
 		value.startsWith('.') ||
 		value.startsWith('mailto:') ||

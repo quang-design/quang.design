@@ -46,7 +46,7 @@
 
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { isExternalHref } from '$lib/config/site';
+	import { isExternalHref, isInternalRoute } from '$lib/config/site';
 
 	let {
 		class: className,
@@ -60,60 +60,38 @@
 		...restProps
 	}: ButtonProps = $props();
 
-	const internalRoute = $derived(Boolean(href && href.startsWith('/') && !href.startsWith('//')));
+	const classes = $derived(cn(buttonVariants({ variant, size }), className));
+	const internalRoute = $derived(isInternalRoute(href));
 	const external = $derived(isExternalHref(href));
+	const linkProps = $derived({
+		'data-slot': 'button' as const,
+		class: classes,
+		'aria-disabled': disabled,
+		role: disabled ? ('link' as const) : undefined,
+		tabindex: disabled ? -1 : undefined,
+		...restProps
+	});
 </script>
 
 {#if href && internalRoute}
-	<a
-		bind:this={ref}
-		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
-		href={disabled ? undefined : resolve(href as '/')}
-		aria-disabled={disabled}
-		role={disabled ? 'link' : undefined}
-		tabindex={disabled ? -1 : undefined}
-		{...restProps}
-	>
+	<a bind:this={ref} href={disabled ? undefined : resolve(href.trim() as '/')} {...linkProps}>
 		{@render children?.()}
 	</a>
 {:else if href && external}
 	<a
 		bind:this={ref}
-		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
 		href={disabled ? undefined : href}
 		rel="noopener noreferrer external"
-		aria-disabled={disabled}
-		role={disabled ? 'link' : undefined}
-		tabindex={disabled ? -1 : undefined}
-		{...restProps}
+		{...linkProps}
 	>
 		{@render children?.()}
 	</a>
 {:else if href}
-	<a
-		bind:this={ref}
-		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
-		href={disabled ? undefined : href}
-		rel="external"
-		aria-disabled={disabled}
-		role={disabled ? 'link' : undefined}
-		tabindex={disabled ? -1 : undefined}
-		{...restProps}
-	>
+	<a bind:this={ref} href={disabled ? undefined : href} rel="external" {...linkProps}>
 		{@render children?.()}
 	</a>
 {:else}
-	<button
-		bind:this={ref}
-		data-slot="button"
-		class={cn(buttonVariants({ variant, size }), className)}
-		{type}
-		{disabled}
-		{...restProps}
-	>
+	<button bind:this={ref} data-slot="button" class={classes} {type} {disabled} {...restProps}>
 		{@render children?.()}
 	</button>
 {/if}
