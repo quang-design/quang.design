@@ -1,14 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
 import { splitDesignContent } from '$lib/utils/design-content';
+import { contentSlugs } from './content-slugs';
 import { creditLink, parseDesignFlags } from './design-flags';
-
-function designSlugs() {
-	return readdirSync('src/content/design', { withFileTypes: true })
-		.filter((entry) => entry.isDirectory())
-		.map((entry) => entry.name);
-}
 
 function flagsFrom(slug: string) {
 	const md = readFileSync(`src/content/design/${slug}/post.md`, 'utf8');
@@ -75,7 +70,7 @@ describe('creditLink', () => {
 
 describe('design content contracts', () => {
 	it('validates frontmatter flags and credit links across every design project', () => {
-		const slugs = designSlugs();
+		const slugs = contentSlugs('design');
 		expect(slugs.length).toBeGreaterThan(0);
 
 		for (const slug of slugs) {
@@ -94,7 +89,7 @@ describe('design content contracts', () => {
 
 	it('keeps design project slugs out of the design page component', () => {
 		const pageSource = readFileSync('src/routes/design/[slug]/+page.svelte', 'utf8');
-		const hardcoded = designSlugs().filter((slug) =>
+		const hardcoded = contentSlugs('design').filter((slug) =>
 			new RegExp(`['"\`]${slug}['"\`]`).test(pageSource)
 		);
 		expect(hardcoded).toEqual([]);

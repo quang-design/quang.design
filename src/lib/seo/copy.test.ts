@@ -1,28 +1,21 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
+import { CONTENT_SECTIONS, contentDir, contentSlugs } from '$lib/content/content-slugs';
 import { generateStructuredData } from '$lib/utils/seo';
 import { documentTitle, pages, searchDescription } from './copy';
 
 function posts() {
-	const found: { title: string; description: string }[] = [];
-	const walk = (dir: string) => {
-		for (const name of readdirSync(dir)) {
-			const path = join(dir, name);
-			if (name === 'post.md') {
-				const { data } = matter(readFileSync(path, 'utf8'));
-				found.push({
-					title: typeof data.title === 'string' ? data.title : '',
-					description: typeof data.description === 'string' ? data.description : ''
-				});
-			} else if (!name.includes('.')) {
-				walk(path);
-			}
-		}
-	};
-	walk('src/content');
-	return found;
+	return CONTENT_SECTIONS.flatMap((section) =>
+		contentSlugs(section).map((slug) => {
+			const { data } = matter(readFileSync(join(contentDir(section), slug, 'post.md'), 'utf8'));
+			return {
+				title: typeof data.title === 'string' ? data.title : '',
+				description: typeof data.description === 'string' ? data.description : ''
+			};
+		})
+	);
 }
 
 describe('search copy', () => {
