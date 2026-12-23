@@ -3,11 +3,13 @@
 		text,
 		onTextChange,
 		onWordClick,
+		onEditingChange,
 		busy = false
 	}: {
 		text: string;
 		onTextChange: (text: string) => void;
 		onWordClick: (index: number) => void;
+		onEditingChange?: (editing: boolean) => void;
 		busy?: boolean;
 	} = $props();
 
@@ -16,10 +18,14 @@
 	let words = $derived(text.split(' '));
 
 	function handleClick() {
-		isEditing = !isEditing;
 		if (!isEditing) {
-			onTextChange(text);
+			onEditingChange?.(true);
+			isEditing = true;
+			return;
 		}
+		isEditing = false;
+		onEditingChange?.(false);
+		onTextChange(text);
 	}
 
 	function handleCopy() {

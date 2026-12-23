@@ -12,22 +12,30 @@
 		animate: AnimateFn;
 	} = $props();
 
-	let stageEl: HTMLElement;
-	let cleanup: void | (() => void);
-	let loopTimer: ReturnType<typeof setTimeout>;
+	let stageEl: HTMLElement | undefined;
+	let animCleanup: void | (() => void);
+	let loopTimer: ReturnType<typeof setTimeout> | undefined;
 	let visible = false;
+	let disposed = false;
+
+	function stopPlayback() {
+		clearTimeout(loopTimer);
+		loopTimer = undefined;
+		if (typeof animCleanup === 'function') animCleanup();
+		animCleanup = undefined;
+		if (!stageEl) return;
+		anime.remove(stageEl.querySelectorAll('*'));
+		anime.remove(stageEl);
+	}
 
 	function play() {
-		if (!stageEl) return;
-		clearTimeout(loopTimer);
-		if (typeof cleanup === 'function') cleanup();
-		const kids = stageEl.querySelectorAll('*');
-		anime.remove(kids);
+		if (disposed || !stageEl) return;
+		stopPlayback();
 		stageEl.innerHTML = '';
 
 		const runningBefore = (anime as unknown as Record<string, unknown>).running as unknown[];
 		const countBefore = runningBefore.length;
-		cleanup = animateFn(stageEl);
+		animCleanup = animateFn(stageEl);
 		const newInstances = runningBefore.slice(countBefore);
 
 		if (newInstances.length > 0 && visible) {
@@ -36,17 +44,20 @@
 			);
 			Promise.all(finished)
 				.then(() => {
-					if (visible) loopTimer = setTimeout(play, 1000);
+					if (disposed || !visible) return;
+					loopTimer = setTimeout(play, 1000);
 				})
 				.catch(() => {});
 		}
 	}
 
 	function autoplay(el: HTMLElement) {
+		disposed = false;
 		stageEl = el;
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const observer = new IntersectionObserver(
 			(entries) => {
+				if (disposed) return;
 				visible = entries[0].isIntersecting;
 				if (visible && !reduced) {
 					play();
@@ -58,8 +69,11 @@
 		);
 		observer.observe(el);
 		return () => {
+			disposed = true;
+			visible = false;
 			observer.disconnect();
-			clearTimeout(loopTimer);
+			stopPlayback();
+			stageEl = undefined;
 		};
 	}
 </script>
