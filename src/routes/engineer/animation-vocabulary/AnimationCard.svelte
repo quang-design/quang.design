@@ -1,6 +1,6 @@
 <script lang="ts">
-	import anime from 'animejs';
 	import type { AnimateFn } from './animations';
+	import { createAnimationPlayback } from './playback';
 
 	let {
 		title,
@@ -12,75 +12,12 @@
 		animate: AnimateFn;
 	} = $props();
 
-	let stageEl: HTMLElement | undefined;
-	let animCleanup: void | (() => void);
-	let loopTimer: ReturnType<typeof setTimeout> | undefined;
-	let visible = false;
-	let disposed = false;
-
-	function stopPlayback() {
-		clearTimeout(loopTimer);
-		loopTimer = undefined;
-		if (typeof animCleanup === 'function') animCleanup();
-		animCleanup = undefined;
-		if (!stageEl) return;
-		anime.remove(stageEl.querySelectorAll('*'));
-		anime.remove(stageEl);
-	}
-
-	function play() {
-		if (disposed || !stageEl) return;
-		stopPlayback();
-		stageEl.innerHTML = '';
-
-		const runningBefore = (anime as unknown as Record<string, unknown>).running as unknown[];
-		const countBefore = runningBefore.length;
-		animCleanup = animateFn(stageEl);
-		const newInstances = runningBefore.slice(countBefore);
-
-		if (newInstances.length > 0 && visible) {
-			const finished = newInstances.map(
-				(a) => (a as Record<string, unknown>).finished as Promise<void>
-			);
-			Promise.all(finished)
-				.then(() => {
-					if (disposed || !visible) return;
-					loopTimer = setTimeout(play, 1000);
-				})
-				.catch(() => {});
-		}
-	}
-
-	function autoplay(el: HTMLElement) {
-		disposed = false;
-		stageEl = el;
-		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (disposed) return;
-				visible = entries[0].isIntersecting;
-				if (visible && !reduced) {
-					play();
-				} else {
-					clearTimeout(loopTimer);
-				}
-			},
-			{ threshold: 0.3 }
-		);
-		observer.observe(el);
-		return () => {
-			disposed = true;
-			visible = false;
-			observer.disconnect();
-			stopPlayback();
-			stageEl = undefined;
-		};
-	}
+	const playback = createAnimationPlayback(() => animateFn);
 </script>
 
-<button type="button" class="anim-card" onclick={play}>
+<button type="button" class="anim-card" onclick={playback.play}>
 	<div class="anim-stage">
-		<div {@attach autoplay} class="anim-play"></div>
+		<div {@attach playback.attach} class="anim-play"></div>
 	</div>
 	<div class="anim-copy">
 		<span class="ink-row-title">{title}</span>
