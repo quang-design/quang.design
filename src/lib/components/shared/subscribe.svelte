@@ -10,10 +10,11 @@
 		event.preventDefault();
 		if (loading) return;
 		loading = true;
+		const submitted = email;
 		try {
 			const form = event.target as HTMLFormElement;
 			const formData = new FormData(form);
-			formData.set('email', email);
+			formData.set('email', submitted);
 
 			const res = await fetch(apiPaths.subscribe, {
 				method: 'POST',
@@ -26,7 +27,7 @@
 				return;
 			}
 			toast.success('Email captured. Thank you!');
-			email = '';
+			if (email === submitted) email = '';
 		} finally {
 			loading = false;
 		}
