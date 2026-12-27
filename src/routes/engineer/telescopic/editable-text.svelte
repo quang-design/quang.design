@@ -1,36 +1,36 @@
 <script lang="ts">
 	let {
 		text,
+		editing,
 		onTextChange,
 		onWordClick,
 		onEditingChange,
 		busy = false
 	}: {
 		text: string;
+		editing: boolean;
 		onTextChange: (text: string) => void;
 		onWordClick: (index: number) => void;
-		onEditingChange?: (editing: boolean) => void;
+		onEditingChange: (editing: boolean) => void;
 		busy?: boolean;
 	} = $props();
 
-	let isEditing = $state(false);
+	let draft = $derived(text);
 	let isCopying = $state(false);
 	let words = $derived(text.split(' '));
 
 	function handleClick() {
-		if (!isEditing) {
-			onEditingChange?.(true);
-			isEditing = true;
+		if (!editing) {
+			onEditingChange(true);
 			return;
 		}
-		isEditing = false;
-		onEditingChange?.(false);
-		onTextChange(text);
+		onTextChange(draft);
+		onEditingChange(false);
 	}
 
 	function handleCopy() {
 		isCopying = true;
-		navigator.clipboard.writeText(text);
+		navigator.clipboard.writeText(editing ? draft : text);
 		setTimeout(() => {
 			isCopying = false;
 		}, 1000);
@@ -39,22 +39,22 @@
 
 <div class="flex w-full flex-col gap-[var(--grid)]">
 	<button
-		class="hair ink-invert flex h-[var(--grid)] w-full items-center justify-center {isEditing
+		class="hair ink-invert flex h-[var(--grid)] w-full items-center justify-center {editing
 			? ''
 			: 'ink-active'}"
 		onclick={handleClick}
 	>
-		{isEditing ? 'Done' : 'Edit'}
+		{editing ? 'Done' : 'Edit'}
 	</button>
 
-	{#if isEditing}
+	{#if editing}
 		<div
 			contenteditable="true"
 			role="textbox"
 			aria-multiline="true"
 			aria-label="Telescopic text"
 			aria-busy={busy}
-			bind:textContent={text}
+			bind:textContent={draft}
 			class="min-h-[calc(var(--grid)*3)] w-full px-[var(--grid)] py-[var(--grid)] leading-[var(--grid)] shadow-[inset_0_0_0_var(--hair)_var(--ink-25)]"
 		></div>
 	{:else}
